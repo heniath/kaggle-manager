@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kaggle Manager — Multi-Account Dashboard</title>
+  <meta name="description" content="Real-time dashboard for managing multiple Kaggle accounts. Monitor GPU/TPU quota, running sessions, and kernel status at a glance." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+</head>
+<body>
+
+<!-- Background Ambient Orbs -->
+<div class="bg-orbs" aria-hidden="true"></div>
+
+<!-- App Shell -->
+<div class="app-shell">
+
+  <!-- ── Header ──────────────────────────────────────────────────────── -->
+  <header class="header" role="banner">
+    <div class="header-logo">
+      <div class="logo-icon" aria-hidden="true">⚡</div>
+      <div>
+        <div class="header-title">Kaggle Manager</div>
+        <div class="header-subtitle">Multi-account real-time dashboard</div>
+      </div>
+    </div>
+
+    <div class="header-spacer"></div>
+
+    <!-- Connection Status -->
+    <div id="conn-badge" class="conn-badge" role="status" aria-live="polite" aria-label="Connection status">
+      <div class="conn-dot"></div>
+      <span id="conn-text">Connecting…</span>
+    </div>
+
+    <!-- Refresh Button -->
+    <button id="refresh-btn" class="btn btn-primary" title="Refresh all accounts now" aria-label="Refresh all accounts">
+      <svg id="refresh-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
+        <path d="M21 3v5h-5"/>
+        <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/>
+        <path d="M8 16H3v5"/>
+      </svg>
+      Refresh All
+    </button>
+  </header>
+
+  <!-- ── Sidebar ─────────────────────────────────────────────────────── -->
+  <aside class="sidebar" role="complementary" aria-label="Account management">
+
+    <!-- Add Account Form -->
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Add Account</div>
+      <form id="add-account-form" class="add-account-form" autocomplete="off" aria-label="Add Kaggle account">
+        <div class="input-group">
+          <label for="input-label" class="input-label">Display Name</label>
+          <input type="text" id="input-label" class="input-field" placeholder="e.g. My Main Account" maxlength="50" required />
+        </div>
+        <div class="input-group">
+          <label for="input-username" class="input-label">Kaggle Username</label>
+          <input type="text" id="input-username" class="input-field" placeholder="your_username" maxlength="50" autocapitalize="none" required />
+        </div>
+        <div class="input-group">
+          <label for="input-apikey" class="input-label">API Key</label>
+          <input type="password" id="input-apikey" class="input-field" placeholder="••••••••••••••••••••" maxlength="128" required />
+        </div>
+        <button type="submit" id="add-btn" class="add-btn">
+          + Add Account
+        </button>
+      </form>
+    </div>
+
+    <!-- Account List -->
+    <div class="sidebar-section" style="border-bottom:none; padding-bottom:8px;">
+      <div class="sidebar-section-title">Accounts (<span id="account-count">0</span>)</div>
+    </div>
+    <nav id="account-list" class="account-list" aria-label="Kaggle accounts list">
+      <!-- Populated by JS -->
+    </nav>
+
+  </aside>
+
+  <!-- ── Main Content ──────────────────────────────────────────────────── -->
+  <main id="main-content" class="main-content" role="main" aria-label="Account dashboards">
+
+    <!-- Empty state -->
+    <div id="empty-state" class="empty-state">
+      <div class="empty-icon" aria-hidden="true">🎯</div>
+      <h1 class="empty-title">No accounts yet</h1>
+      <p class="empty-desc">Add your Kaggle credentials in the sidebar to start monitoring your GPU quota and running sessions in real-time.</p>
+    </div>
+
+    <!-- Account cards injected here by JS -->
+
+  </main>
+
+</div>
+
+<!-- Toast container -->
+<div id="toast-container" role="region" aria-live="polite" aria-label="Notifications"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
